@@ -1524,3 +1524,206 @@ footer {
 .skip-link:focus {
   transform: none;
 }
+
+/* Opening logo animation, 2.75 seconds in all */
+.intro {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  animation: intro-end 0s 2.75s forwards;
+}
+[data-intro="seen"] .intro {
+  display: none;
+}
+.intro-panel,
+.intro-edge {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--slant));
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+  animation: intro-lift 0.55s 2.15s cubic-bezier(0.7, 0, 0.25, 1) both;
+}
+.intro-panel {
+  background: radial-gradient(circle at 50% 50%, var(--surface), var(--bg) 60%);
+}
+.intro-edge {
+  background: linear-gradient(90deg, var(--ember), var(--hot) 55%, var(--ember));
+  animation-delay: 2.18s;
+}
+.intro-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 32px);
+  animation: intro-leave 0.3s 2.1s ease-in both;
+}
+.intro-mark {
+  position: relative;
+  width: clamp(92px, 12vw, 168px);
+  aspect-ratio: 716 / 731;
+  animation: intro-center 0.36s 1.12s cubic-bezier(0.4, 0, 0.1, 1) both;
+}
+.intro-mark::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  background: radial-gradient(circle, #f05a1a8c, #f05a1a00 65%);
+  opacity: 0;
+  animation: intro-glow 0.7s 1s ease-out;
+}
+/* Every piece is the same logo file, cut to one shape. */
+.intro-mark i {
+  position: absolute;
+  inset: 0;
+  background: url("/images/logo-white.svg") center / 100% 100% no-repeat;
+}
+[data-theme="light"] .intro-mark i {
+  background-image: url("/images/logo-navy.svg");
+}
+.intro-anvil {
+  clip-path: inset(58% 0 0 0);
+  animation:
+    intro-rise 0.35s 0.05s cubic-bezier(0.2, 0.9, 0.3, 1) both,
+    intro-hit 0.16s 0.58s 3 linear;
+}
+.intro-bar {
+  animation: intro-drop 0.26s cubic-bezier(0.55, 0, 0.9, 0.55) both;
+}
+.intro-bar:nth-of-type(2) {
+  clip-path: inset(37.1% 0 42% 0);
+  animation-delay: 0.32s;
+}
+.intro-bar:nth-of-type(3) {
+  clip-path: inset(18.3% 0 62.9% 0);
+  animation-delay: 0.54s;
+}
+.intro-bar:nth-of-type(4) {
+  clip-path: inset(0 0 81.7% 0);
+  animation-delay: 0.76s;
+}
+.intro-sparks {
+  position: absolute;
+  left: 52%;
+  top: 38%;
+}
+.intro-sparks b {
+  position: absolute;
+  width: 26px;
+  height: 4px;
+  margin: -2px 0 0 -13px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f05a1a00, var(--hot));
+  opacity: 0;
+  rotate: calc(var(--turn) * 1deg);
+  animation: intro-spark 0.42s 1s cubic-bezier(0.1, 0.6, 0.4, 1);
+}
+.intro-sparks b:nth-child(1) {
+  --turn: -4;
+}
+.intro-sparks b:nth-child(2) {
+  --turn: -24;
+}
+.intro-sparks b:nth-child(3) {
+  --turn: -44;
+}
+.intro-sparks b:nth-child(4) {
+  --turn: 16;
+}
+.intro-sparks b:nth-child(5) {
+  --turn: 34;
+}
+.intro-sparks b:nth-child(6) {
+  --turn: 184;
+}
+.intro-sparks b:nth-child(7) {
+  --turn: 204;
+}
+.intro-sparks b:nth-child(8) {
+  --turn: 224;
+}
+.intro-sparks b:nth-child(9) {
+  --turn: 164;
+}
+.intro-sparks b:nth-child(10) {
+  --turn: 146;
+}
+.intro-name {
+  display: grid;
+  font: 700 clamp(30px, 4.6vw, 62px) / 1.08 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  animation: intro-wipe 0.4s 1.32s cubic-bezier(0.3, 0, 0.1, 1) both;
+}
+.intro-name span + span {
+  color: var(--ember-text);
+}
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+}
+@keyframes intro-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-190%);
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes intro-hit {
+  35% {
+    transform: translateY(2.5%);
+  }
+}
+@keyframes intro-glow {
+  15% {
+    opacity: 1;
+  }
+}
+@keyframes intro-spark {
+  from {
+    opacity: 1;
+    transform: translateX(40px) scaleX(0.4);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(clamp(90px, 11vw, 150px));
+  }
+}
+/* The mark starts in the middle of the screen and moves aside for the name. */
+@keyframes intro-center {
+  from {
+    transform: translateX(calc((clamp(16px, 2.4vw, 32px) + clamp(30px, 4.6vw, 62px) * 5.96) / 2));
+  }
+}
+@keyframes intro-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 -2% 0 0);
+  }
+}
+@keyframes intro-leave {
+  to {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}
+@keyframes intro-lift {
+  to {
+    transform: translateY(-101%);
+  }
+}
+@keyframes intro-end {
+  to {
+    visibility: hidden;
+  }
+}
