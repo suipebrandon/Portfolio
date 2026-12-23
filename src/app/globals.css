@@ -690,40 +690,77 @@ body {
   font-size: 14px;
   color: var(--text-muted);
 }
-.beat i {
+.beat button {
   height: clamp(26px, 3.6vw, 48px);
+  padding: 0;
   border-radius: 5px;
   background: var(--surface-2);
-  animation: step 2.72s linear infinite;
+  box-shadow: inset 0 0 0 1px var(--line);
+  touch-action: manipulation;
 }
-.beat i.hit {
+.beat button[aria-pressed="true"] {
   background: #a8481f;
-  animation-name: hit;
+  box-shadow: none;
+}
+.beat button:active {
+  transform: scale(0.88);
+}
+.beat button[data-glow] {
+  animation: step 0.25s linear;
+}
+.beat button[data-glow][aria-pressed="true"] {
+  animation: hit 0.38s linear;
+}
+@media (hover: hover) {
+  .beat button:hover,
+  .beat button[aria-pressed="true"]:hover {
+    box-shadow: inset 0 0 0 2px var(--hot);
+  }
 }
 @keyframes step {
-  0% {
+  from {
     background: var(--beat-flash);
-  }
-  9%,
-  100% {
-    background: var(--surface-2);
   }
 }
 @keyframes hit {
-  0% {
+  from {
     background: #ffb454;
     box-shadow: 0 0 16px #f05a1a;
   }
-  14%,
-  100% {
-    background: #a8481f;
-    box-shadow: none;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .beat i {
+  .beat button[data-glow],
+  .beat button[data-glow][aria-pressed="true"] {
     animation: none;
   }
+}
+/* On phones and sideways tablets each drum takes two rows, so the squares are big enough to tap. */
+@media (max-width: 600px), (min-width: 861px) and (max-width: 1200px) and (pointer: coarse) {
+  .beat {
+    gap: 20px;
+  }
+  .beat div {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .beat span {
+    grid-column: 1/-1;
+  }
+  .beat button {
+    height: 34px;
+  }
+}
+.beat-controls {
+  margin: 0;
+}
+/* The speaker icon already shows the state, so this one needs no tick. */
+.beat-controls [aria-pressed="true"]:before {
+  content: none;
+}
+.beat-controls button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
 }
 .see-more {
   margin-top: clamp(28px, 4vw, 48px);
